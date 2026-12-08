@@ -16,7 +16,7 @@ the plugin status and **Enable festive effects**, then save your settings. The
 | Include drone displays | Yes | Alternate fireworks and drone displays. |
 | Allow visitor-controlled sound | Yes | Offer fireworks sound, initially muted. |
 | Snow palette | Detect the page background | Dark particles on light pages, white particles on dark pages. |
-| Visitor controls position | Above Our Next Walks | Insert icons immediately before that heading; use bottom right if absent. Fixed bottom-left and bottom-right positions are also available. |
+| Visitor controls position | Above Our Next Walks | Join the RA Dark Theme header row when available. Otherwise insert icons above the matching heading, with a bottom-right fallback. Fixed bottom-left and bottom-right positions are also available. |
 
 ## Christmas
 
@@ -56,7 +56,9 @@ tabs and printing suspend animation. The decorative canvas ignores pointer
 events and is hidden from assistive technology.
 
 Choose **Bottom left** or **Bottom right** for controls in a fixed corner on
-any page. The default **Above Our Next Walks** option matches the heading text
+any page. The default **Above Our Next Walks** option places the festive icons
+after the light/dark switch when the RA Dark Theme header row is available.
+Otherwise it matches the heading text
 `Our Next Walks`, with surrounding and repeated whitespace normalised. If that
 heading is absent, the controls appear in the bottom-right corner.
 

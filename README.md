@@ -5,7 +5,7 @@ using [Zensical](https://zensical.org/) and [Prodockit](https://prodockit.org/).
 
 Read the [published documentation](https://buckwem.github.io/festive-extension/).
 
-**Status: beta, version 0.1.0-beta4.** Ports Prodockit's Christmas snow, sleigh,
+**Status: beta, version 0.1.0-beta5.** Ports Prodockit's Christmas snow, sleigh,
 New Year fireworks and drone displays to Joomla. The sleigh carries walking
 boots with red and gold bows. Visitor controls can sit in a fixed corner or
 above a matching heading. Effects are opt-in and seasonal.
@@ -19,9 +19,9 @@ targets, not a claim of completed Joomla integration testing.
 
 ## Download the beta installer
 
-Download `plg_system_festiveoverlay-0.1.0-beta4.zip` from the release assets
+Download `plg_system_festiveoverlay-0.1.0-beta5.zip` from the release assets
 and upload it through the extension installer on a development Joomla site.
-[Festive Overlay beta4 release](https://github.com/buckwem/festive-extension/releases/tag/v0.1.0-beta4)
+[Festive Overlay beta4 release](https://github.com/buckwem/festive-extension/releases/tag/v0.1.0-beta5)
 
 ## Try the effects
 

@@ -70,8 +70,8 @@ removal behaviour still require staging checks.
 
 ## Download and install Festive Overlay
 
-Download the attached `plg_system_festiveoverlay-0.1.0-beta4.zip` installer
-from the release assets. [Festive Overlay beta4 release](https://github.com/buckwem/festive-extension/releases/tag/v0.1.0-beta4)
+Download the attached `plg_system_festiveoverlay-0.1.0-beta5.zip` installer
+from the release assets. [Festive Overlay beta4 release](https://github.com/buckwem/festive-extension/releases/tag/v0.1.0-beta5)
 
 ### Install in Joomla
 
@@ -92,8 +92,9 @@ The example below shows the enabled plugin and its seasonal settings.
 
 *Example plugin settings with a generic site name. Select the screenshot to view it at full size.*
 
-The default **Above Our Next Walks** option looks for a heading with that exact
-text and uses the bottom-right corner if it is absent. See the
+The default **Above Our Next Walks** option places the icons after the
+RA Dark Theme switch when its header row is available. Otherwise it looks for
+a heading with that exact text and uses the bottom-right corner if it is absent. See the
 [configuration guide](configuration.md#visitor-controls) for the available controls.
 
 Effects follow their seasonal dates; use the

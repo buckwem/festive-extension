@@ -34,8 +34,19 @@
     controls.setAttribute("aria-label", "Festive effects");
     controls.dataset.position = config.position === "bottom-left" ? "bottom-left" : "bottom-right";
   }
-  function mountControls(controls, config) {
+  function mountControls(controls, config, signal) {
     if (!config.position || config.position === "above-walks") {
+      const attachToHeader = () => {
+        const row = document.getElementById("ra-header-controls");
+        if (!row || previewControls) return false;
+        controls.dataset.position = "site-header";
+        row.append(controls);
+        return true;
+      };
+      if (attachToHeader()) return;
+      document.addEventListener("ra-header-controls-ready", () => {
+        if (controls.isConnected) attachToHeader();
+      }, {once: true, signal});
       const heading = [...document.querySelectorAll("h1, h2, h3, h4, h5, h6")]
         .find(element => element.textContent.trim().replace(/\s+/g, " ") === "Our Next Walks");
       if (heading) {
@@ -627,7 +638,7 @@
       canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio);
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0); draw();
     }
-    document.body.append(canvas); mountControls(controls, config); resize();
+    document.body.append(canvas); mountControls(controls, config, events.signal); resize();
     on(window, "resize", resize); on(document, "visibilitychange", refresh);
     on(motion, "change", () => { if (motion.matches) paused = true; refresh(); });
     on(window, "beforeprint", () => { printing = true; refresh(); });
@@ -905,7 +916,7 @@
       draw();
       if (!hidden && eligible() && !paused && !document.hidden && !printing) frame = requestAnimationFrame(tick);
     }
-    reset(); document.body.append(canvas); mountControls(controls, config); resize();
+    reset(); document.body.append(canvas); mountControls(controls, config, events.signal); resize();
     on(window, "resize", resize);
     if (window.visualViewport) on(window.visualViewport, "resize", resize);
     on(document, "visibilitychange", refresh);

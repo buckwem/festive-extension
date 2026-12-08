@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.0-beta5 (8 December 2026)
+
+- Match the RA Dark Theme header with 24 px buttons and 12 px icons.
+
 ## 0.1.0-beta4 (22 November 2026)
 
 - Fixed Joomla asset URLs being rendered with `//media/`, which prevented the effects and controls from loading. Use absolute site URLs for both root and subdirectory installations.

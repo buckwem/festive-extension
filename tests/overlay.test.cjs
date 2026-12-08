@@ -8,7 +8,7 @@ const source = fs.readFileSync('extension/media/js/overlay.js', 'utf8');
 
 function runtime({ time = '2026-12-24T10:00:00Z', config = {enabled:true, effect:'auto'},
   hostname = '127.0.0.1', query = '?festive-overlay-test=1&festive-overlay-time=2026-12-24T10:00:00Z&festive-overlay-speed=0',
-  reduced = false, saved = {}, unavailableStorage = false, walksHeading = false, demo = false,
+  reduced = false, saved = {}, unavailableStorage = false, walksHeading = false, demo = false, headerRow = false,
   background = 'rgb(255, 255, 255)' } = {}) {
   let now = Date.parse(time), options = config, next = 0;
   const frames = new Map(), intervals = new Map(), images = [], warnings = [];
@@ -39,7 +39,17 @@ function runtime({ time = '2026-12-24T10:00:00Z', config = {enabled:true, effect
     heading.textContent='Our Next Walks'; section.append(heading); document.body.append(section); headings.push(heading);
   }
   document.querySelectorAll=()=>headings;
-  document.getElementById=id=>id==='festive-overlay-demo'&&demo ? document.body : null;
+  const row = new Element('div'), themeButton = new Element('button');
+  row.append(themeButton);
+  function mountHeaderRow() {
+    document.body.append(row);
+    document.dispatchEvent(new Event('ra-header-controls-ready'));
+  }
+  if (headerRow) mountHeaderRow();
+  document.getElementById = id => {
+    if (id === 'ra-header-controls' && row.isConnected) return row;
+    return id === 'festive-overlay-demo' && demo ? document.body : null;
+  };
   const motion=new EventTarget(); motion.matches=reduced;
   const window=new EventTarget();
   Object.assign(window, {innerWidth:1000, innerHeight:800, Joomla:{getOptions:()=>options}});
@@ -60,7 +70,7 @@ function runtime({ time = '2026-12-24T10:00:00Z', config = {enabled:true, effect
   const controls=()=>elements().find(x=>x.className==='festive-overlay-controls');
   const button=label=>elements().find(x=>x.tagName==='button'&&(x.textContent===label||x.getAttribute('aria-label')===label));
   load();
-  return {window,document,images,warnings,frames,storage,motion,load,elements,canvas,controls,button,
+  return {row,themeButton,mountHeaderRow,window,document,images,warnings,frames,storage,motion,load,elements,canvas,controls,button,
     snapshot:()=>JSON.parse(canvas().dataset.snapshot),
     config:value=>{options=value;window.FestiveOverlay.refresh();},
     background:value=>{background=value;[...observers].forEach(o=>o.callback());},
@@ -319,4 +329,19 @@ test('Christmas preview keeps flying when its diagnostic panel is hidden',()=>{
   assert.doesNotThrow(()=>r.animate(1200));
   assert.equal(r.frames.size,1);
   assert.notEqual(r.snapshot().destination,first);
+});
+
+test('festive controls follow the theme button in either load order', () => {
+  for (const headerRow of [true, false]) {
+    const r = runtime({headerRow, walksHeading: true, query: '?festive-snow=true'});
+    if (!headerRow) {
+      assert.equal(r.controls().dataset.position, 'above-walks');
+      r.mountHeaderRow();
+    }
+    assert.equal(r.controls().dataset.position, 'site-header');
+    assert.deepEqual(r.row.children, [r.themeButton, r.controls()]);
+  }
+  const fixed = runtime({headerRow: true, query: '?festive-snow=true',
+    config: {enabled: true, position: 'bottom-left'}});
+  assert.equal(fixed.controls().dataset.position, 'bottom-left');
 });

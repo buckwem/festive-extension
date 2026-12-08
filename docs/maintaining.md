@@ -35,7 +35,7 @@ python scripts/build_package.py
 
 The version comes from `extension/festiveoverlay.xml`. The package contains only
 manifest-declared files, with stable timestamps and file order. For the current
-beta it is `dist/plg_system_festiveoverlay-0.1.0-beta4.zip`.
+beta it is `dist/plg_system_festiveoverlay-0.1.0-beta5.zip`.
 
 ## Build and preview the documentation
 
@@ -44,7 +44,7 @@ and managed assets from [Prodockit](https://prodockit.org/). Prepare the demo fr
 the installer you just built, then validate and build the site:
 
 ```sh
-python scripts/prepare_demo.py dist/plg_system_festiveoverlay-0.1.0-beta4.zip
+python scripts/prepare_demo.py dist/plg_system_festiveoverlay-0.1.0-beta5.zip
 prodockit shared-files --check
 zensical build --clean --strict
 ```
@@ -61,19 +61,19 @@ build. Edit pages in `docs/` and navigation in `zensical.toml`.
 ### Preview a released installer
 
 To check the browser assets in a published release, download the installer ZIP
-from the [release assets](https://github.com/buckwem/festive-extension/releases/tag/v0.1.0-beta4).
-Choose `plg_system_festiveoverlay-0.1.0-beta4.zip`, rather than GitHub's
+from the [release assets](https://github.com/buckwem/festive-extension/releases/tag/v0.1.0-beta5).
+Choose `plg_system_festiveoverlay-0.1.0-beta5.zip`, rather than GitHub's
 **Source code** archives. With the documentation environment active, run:
 
 ```sh
-python scripts/prepare_demo.py ~/Downloads/plg_system_festiveoverlay-0.1.0-beta4.zip
+python scripts/prepare_demo.py ~/Downloads/plg_system_festiveoverlay-0.1.0-beta5.zip
 zensical serve --dev-addr 127.0.0.1:8000
 ```
 
 On Windows PowerShell, use the saved ZIP's path:
 
 ```powershell
-python scripts/prepare_demo.py "$HOME/Downloads/plg_system_festiveoverlay-0.1.0-beta4.zip"
+python scripts/prepare_demo.py "$HOME/Downloads/plg_system_festiveoverlay-0.1.0-beta5.zip"
 zensical serve --dev-addr 127.0.0.1:8000
 ```
 
